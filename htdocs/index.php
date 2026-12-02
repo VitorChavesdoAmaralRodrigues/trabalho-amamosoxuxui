@@ -1,10 +1,7 @@
 
 <?php
 include 'conecta.php';
-<<<<<<< HEAD
 
-=======
->>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
 //Verifica se o formulário enviou algo
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email_usuario = $_POST['email_usuario'];
@@ -13,10 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Query de verificação do usuário e senha
     $sql = "SELECT * FROM usuarios WHERE email = :email_usuario AND senha = :senha_usuario";
     $stmt = $pdo->prepare($sql);
-<<<<<<< HEAD
 
-=======
->>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
     $stmt->bindParam(':email_usuario', $email_usuario);
     $stmt->bindParam(':senha_usuario', $senha_usuario);
 
@@ -26,10 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($usuario) {
         $_SESSION['email_usuario'] = $usuario['email'];
         header('Location: inicio.php'); // Redireciona para a página inicial após login
-<<<<<<< HEAD
         exit;
-=======
->>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
     } else {
         $erro = "Usuário ou senha incorretos.";
     }

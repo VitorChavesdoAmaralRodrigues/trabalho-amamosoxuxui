@@ -5,11 +5,7 @@ include 'conecta.php';
 // Verifica se o usuário está logado
 if (!isset($_SESSION['email_usuario'])) {
     header('Location: index.php');
-<<<<<<< HEAD
     exit;
-=======
-    exit();
->>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
 }
 
 //Verifica se o formulário enviou algo
@@ -20,22 +16,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Query para alteração da senha do usuário
     $sql = "UPDATE usuarios SET senha = :nova_senha WHERE email = :email_usuario";
     $stmt = $pdo->prepare($sql);
-<<<<<<< HEAD
 
-=======
->>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
     $stmt->bindParam(':nova_senha', $nova_senha);
     $stmt->bindParam(':email_usuario', $email_usuario);
 
     try {
         $stmt->execute();
-<<<<<<< HEAD
         header('Location: inicio.php'); // Redireciona para a página inicial após alterar a senha
         exit;
-=======
-        header('Location: inicio.php');
-        exit();
->>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
     } catch (PDOException $e) {
         echo "<div class='alert alert-danger'>Erro: " . $e->getMessage() . "</div>";
     }
