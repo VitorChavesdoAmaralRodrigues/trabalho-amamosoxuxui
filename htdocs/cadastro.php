@@ -7,6 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $senha_usuario = $_POST['senha_usuario'];
 
     // Query de inserção
+<<<<<<< HEAD
     $sql = "INSERT INTO usuarios (email, senha) VALUES (:email_usuario, :senha_usuario)";
     $stmt = $pdo->prepare($sql);
 
@@ -19,24 +20,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     } catch (PDOException $e) {
         $erro = "Erro: " . $e->getMessage();
+=======
+    $sql = " ";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam();
+    $stmt->bindParam();
+
+    try {
+        $stmt->execute();
+        header('Location: index.php'); // Redireciona para a página inicial após o cadastro
+    } catch (PDOException $e) {
+        echo "<div class='alert alert-danger'>Erro: " . $e->getMessage() . "</div>";
+>>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
     }
 }
 ?>
 
 <!DOCTYPE html>
 <html lang="pt-br">
+<<<<<<< HEAD
+=======
+
+>>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+<<<<<<< HEAD
+=======
+
+>>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
 <body>
     <div class="container d-flex flex-column justify-content-center align-items-center vh-100">
         <form method="POST" action="" class="w-100" style="max-width: 400px;">
             <div class="d-flex justify-content-center mb-4">
                 <img src="https://placehold.co/150x70?text=Meu%20App" alt="Logo" class="img-fluid mb-4">
             </div>
+<<<<<<< HEAD
 
             <h1 class="h3 mb-3 fw-normal text-center">Cadastre-se</h1>
 
@@ -44,15 +66,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="alert alert-danger"><?php echo htmlspecialchars($erro); ?></div>
             <?php endif; ?>
 
+=======
+            <h1 class="h3 mb-3 fw-normal text-center">Cadastre-se</h1>
+>>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
             <div class="form-floating mb-3">
                 <input type="text" name="email_usuario" class="form-control" placeholder="E-mail de usuário" required>
                 <label>E-mail de usuário</label>
             </div>
+<<<<<<< HEAD
 
+=======
+>>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
             <div class="form-floating mb-3">
                 <input type="password" name="senha_usuario" class="form-control" placeholder="Senha" required>
                 <label>Senha</label>
             </div>
+<<<<<<< HEAD
 
             <button class="w-100 btn btn-lg btn-primary" type="submit">Cadastrar</button>
             <a class="w-100 btn btn-lg btn-secondary mt-3" href="index.php">Voltar</a>
@@ -60,3 +89,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 </body>
 </html>
+=======
+            <button class="w-100 btn btn-lg btn-primary" type="submit">Cadastrar</button>
+            <a class="w-100 btn btn-lg btn-secondary mt-3" href="/inicio.php">Voltar</a>
+        </form>
+    </div>
+</body>
+
+</html>
+>>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6

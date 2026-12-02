@@ -1,9 +1,18 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
 <?php
 include 'conecta.php';
 
 // Verifica se o usuário está logado
 if (!isset($_SESSION['email_usuario'])) {
+<<<<<<< HEAD
     header('Location: index.php'); // Redireciona para o login se não estiver logado
+=======
+    header('Location: index.php');
+    exit();
+>>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
 }
 
 $email_usuario = $_SESSION['email_usuario'];
@@ -51,13 +60,22 @@ $email_usuario = $_SESSION['email_usuario'];
     </div>
 </nav>
 
+<<<<<<< HEAD
 
 
 <div class="container mt-5 text-center">
     <h1>Bem-vindo, <?php echo $email_usuario; ?>!</h1>
+=======
+<div class="container mt-5 text-center">
+    <h1>Bem-vindo, <?php echo htmlspecialchars($email_usuario); ?>!</h1>
+>>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
     <p class="lead">Esta é sua página inicial.</p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+<<<<<<< HEAD
 </html>
+=======
+</html>
+>>>>>>> 4da80d7dcb9f31055e248a2fe2727593df23ece6
