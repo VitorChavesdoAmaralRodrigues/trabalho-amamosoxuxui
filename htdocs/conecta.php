@@ -1,3 +1,4 @@
+
 <?php
 session_start(); // Inicia a sessão em todas as páginas que incluírem este arquivo
 
@@ -19,6 +20,7 @@ try {
 
     // Opcional: configuração que retorna os dados como array associativo por padrão
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+
 } catch (PDOException $e) {
     echo "Erro de conexão com o banco de dados: " . $e->getMessage();
     exit;
