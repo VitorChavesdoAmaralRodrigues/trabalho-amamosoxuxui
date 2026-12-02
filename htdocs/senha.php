@@ -5,7 +5,9 @@ include 'conecta.php';
 // Verifica se o usuário está logado
 if (!isset($_SESSION['email_usuario'])) {
     header('Location: index.php');
+    exit();
 }
+
 //Verifica se o formulário enviou algo
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nova_senha = $_POST['nova_senha'];
@@ -19,7 +21,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
         $stmt->execute();
-        header('Location: inicio.php'); // Redireciona para a página inicial após alterar a senha
+        header('Location: inicio.php');
+        exit();
     } catch (PDOException $e) {
         echo "<div class='alert alert-danger'>Erro: " . $e->getMessage() . "</div>";
     }

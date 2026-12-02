@@ -1,9 +1,11 @@
+
 <?php
 include 'conecta.php';
 
 // Verifica se o usuário está logado
 if (!isset($_SESSION['email_usuario'])) {
-    header('Location: index.php'); // Redireciona para o login se não estiver logado
+    header('Location: index.php');
+    exit();
 }
 
 $email_usuario = $_SESSION['email_usuario'];
@@ -51,10 +53,8 @@ $email_usuario = $_SESSION['email_usuario'];
     </div>
 </nav>
 
-
-
 <div class="container mt-5 text-center">
-    <h1>Bem-vindo, <?php echo $email_usuario; ?>!</h1>
+    <h1>Bem-vindo, <?php echo htmlspecialchars($email_usuario); ?>!</h1>
     <p class="lead">Esta é sua página inicial.</p>
 </div>
 

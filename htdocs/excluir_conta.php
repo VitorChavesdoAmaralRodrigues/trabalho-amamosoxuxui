@@ -8,14 +8,14 @@ if (!isset($_SESSION['email_usuario'])) {
     exit();
 }
 
-// Verifica se o formulário enviou algo
+//Verifica se o formulário enviou algo
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email_usuario = $_SESSION['email_usuario']; // Usa o email do usuário logado para excluir
+    $email_usuario = $_SESSION['email_usuario'];// Usa o email do usuário logado para excluir
 
     // Define a query para excluir o usuário do banco de dados
-    $sql = "DELETE FROM usuarios WHERE email = :email";
+    $sql = "DELETE FROM usuarios WHERE email = :email_usuario";
     $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':email', $email_usuario);
+    $stmt->bindParam(':email_usuario', $email_usuario);
 
     try {
         $stmt->execute();
@@ -24,6 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         session_destroy();
         header('Location: index.php');
         exit();
+
     } catch (PDOException $e) {
         echo "<div class='alert alert-danger'>Erro ao excluir conta: " . $e->getMessage() . "</div>";
     }
